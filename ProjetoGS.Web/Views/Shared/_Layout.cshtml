@@ -1,0 +1,69 @@
+@using System.Security.Claims
+<!DOCTYPE html>
+<html lang="pt-br" data-bs-theme="dark">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] · Reentry</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-lg reentry-navbar mb-4">
+            <div class="container">
+                <a class="navbar-brand d-flex align-items-center gap-2" asp-controller="Home" asp-action="Index">
+                    <span class="reentry-logo">◤</span>
+                    <span class="fw-bold">RE<span class="text-info">ENTRY</span></span>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navmain">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navmain">
+                    @if (User.Identity?.IsAuthenticated == true)
+                    {
+                        <ul class="navbar-nav me-auto">
+                            <li class="nav-item"><a class="nav-link" asp-controller="Home" asp-action="Index">Painel</a></li>
+                            <li class="nav-item"><a class="nav-link" asp-controller="Tecnologias" asp-action="Index">Tecnologias</a></li>
+                        </ul>
+                        <div class="d-flex align-items-center gap-3">
+                            <span class="small text-secondary">
+                                @User.FindFirstValue(ClaimTypes.Name)
+                                <span class="badge rounded-pill @(User.IsInRole("Administrador") ? "text-bg-info" : "text-bg-secondary")">
+                                    @(User.FindFirstValue(ClaimTypes.Role))
+                                </span>
+                            </span>
+                            <form asp-controller="Account" asp-action="Logout" method="post" class="m-0">
+                                @Html.AntiForgeryToken()
+                                <button type="submit" class="btn btn-sm btn-outline-light">Sair</button>
+                            </form>
+                        </div>
+                    }
+                </div>
+            </div>
+        </nav>
+    </header>
+    <div class="container">
+        <main role="main" class="pb-3">
+            @if (TempData["Sucesso"] is string ok)
+            {
+                <div class="alert alert-success">@ok</div>
+            }
+            @if (TempData["Erro"] is string err)
+            {
+                <div class="alert alert-warning">@err</div>
+            }
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="reentry-footer text-center text-secondary py-4 mt-5">
+        <div class="container small">
+            <strong>Reentry</strong> · Catálogo da Nova Economia Espacial — ProjetoGS &copy; 2026 · ODS 9 · Space Connect
+        </div>
+    </footer>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

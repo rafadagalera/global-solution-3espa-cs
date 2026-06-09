@@ -1,0 +1,75 @@
+:root {
+    --reentry-bg: #0b0f1f;
+    --reentry-panel: #141a30;
+    --reentry-indigo: #4f5dff;
+    --reentry-cyan: #22d3ee;
+}
+
+html {
+    font-size: 15px;
+    position: relative;
+    min-height: 100%;
+}
+
+body {
+    background: radial-gradient(1200px 600px at 80% -10%, #1b2348 0%, var(--reentry-bg) 55%) fixed;
+    color: #e7ecff;
+}
+
+.reentry-navbar {
+    background: rgba(10, 14, 30, 0.85);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(79, 93, 255, 0.35);
+}
+
+.reentry-logo {
+    color: var(--reentry-cyan);
+    font-size: 1.4rem;
+    transform: rotate(-10deg);
+    display: inline-block;
+}
+
+.navbar-brand { letter-spacing: 2px; }
+
+.reentry-footer {
+    border-top: 1px solid rgba(79, 93, 255, 0.25);
+}
+
+.card.reentry-card {
+    background: var(--reentry-panel);
+    border: 1px solid rgba(79, 93, 255, 0.25);
+    border-radius: 16px;
+}
+
+.metric-card {
+    background: linear-gradient(135deg, rgba(79,93,255,0.18), rgba(34,211,238,0.08));
+    border: 1px solid rgba(79, 93, 255, 0.30);
+    border-radius: 16px;
+}
+
+.metric-card .metric-value {
+    font-size: 2.4rem;
+    font-weight: 700;
+    color: #fff;
+}
+
+.metric-card .metric-label {
+    color: var(--reentry-cyan);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: .75rem;
+}
+
+.table { color: #e7ecff; }
+.table > :not(caption) > * > * { background-color: transparent; }
+
+.auth-wrapper {
+    max-width: 420px;
+    margin: 5vh auto;
+}
+
+.trl-badge { font-variant-numeric: tabular-nums; }
+
+.btn:focus, .btn:active:focus, .form-control:focus, .form-select:focus {
+    box-shadow: 0 0 0 0.2rem rgba(79, 93, 255, 0.45);
+}
