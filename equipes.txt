@@ -1,0 +1,12 @@
+Reentry — Catálogo da Nova Economia Espacial (ProjetoGS)
+Disciplina: C# Development — Turma 3ESPS — Engenharia de Software (FIAP)
+
+INTEGRANTES (preencher com os dados reais da equipe — 1 a 5 pessoas):
+
+Nome Completo - RM000000
+Nome Completo - RM000000
+Nome Completo - RM000000
+Nome Completo - RM000000
+Nome Completo - RM000000
+
+Repositório: https://github.com/<org-ou-usuario>/<repositorio>
