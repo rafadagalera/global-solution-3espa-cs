@@ -1,0 +1,16 @@
+## .NET
+bin/
+obj/
+*.user
+.vs/
+[Dd]ebug/
+[Rr]elease/
+artifacts/
+
+## Aspire / DCP
+**/aspire-output/
+*.binlog
+
+## SO
+.DS_Store
+Thumbs.db
