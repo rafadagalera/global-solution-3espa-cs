@@ -1,0 +1,27 @@
+@model ProjetoGS.Web.Models.TecnologiaDto
+@{
+    ViewData["Title"] = Model.Nome;
+}
+<div class="card reentry-card p-4">
+    <div class="d-flex justify-content-between align-items-start flex-wrap gap-2">
+        <div>
+            <h2 class="mb-1">@Model.Nome</h2>
+            <span class="badge text-bg-info">@Model.CategoriaNome</span>
+            <span class="badge text-bg-secondary">Missão: @Model.MissaoOrigem</span>
+        </div>
+        <div class="text-end">
+            <div class="metric-label">Ano de reentrada</div>
+            <div class="fs-3 fw-bold">@Model.AnoReentrada</div>
+        </div>
+    </div>
+    <hr class="text-secondary" />
+    <p>@Model.Descricao</p>
+    <p class="text-secondary small mb-0">Nível de maturidade (TRL): <strong>@Model.NivelMaturidade</strong> · Catalogado em @Model.CriadoEm.ToString("dd/MM/yyyy")</p>
+    <div class="mt-4 d-flex gap-2">
+        <a asp-action="Index" class="btn btn-outline-light">Voltar</a>
+        @if (User.IsInRole("Administrador"))
+        {
+            <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-outline-info">Editar</a>
+        }
+    </div>
+</div>

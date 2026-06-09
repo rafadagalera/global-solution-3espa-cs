@@ -1,0 +1,15 @@
+@model ProjetoGS.Web.Models.TecnologiaForm
+@{
+    ViewData["Title"] = "Editar tecnologia";
+}
+<h2 class="mb-3">Editar tecnologia</h2>
+<div class="card reentry-card p-4">
+    <form asp-action="Edit" asp-route-id="@Model.Id" method="post">
+        <partial name="_Form" model="Model" />
+        <div class="mt-4 d-flex gap-2">
+            <button type="submit" class="btn btn-info">Atualizar</button>
+            <a asp-action="Index" class="btn btn-outline-light">Cancelar</a>
+        </div>
+    </form>
+</div>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

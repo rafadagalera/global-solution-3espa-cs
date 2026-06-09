@@ -1,0 +1,13 @@
+@model ProjetoGS.Web.Models.TecnologiaDto
+@{
+    ViewData["Title"] = "Excluir tecnologia";
+}
+<div class="card reentry-card p-4">
+    <h2 class="text-danger">Excluir tecnologia</h2>
+    <p>Tem certeza que deseja remover <strong>@Model.Nome</strong> (@Model.MissaoOrigem)?</p>
+    <form asp-action="Delete" asp-route-id="@Model.Id" method="post">
+        @Html.AntiForgeryToken()
+        <button type="submit" class="btn btn-danger">Confirmar exclusão</button>
+        <a asp-action="Index" class="btn btn-outline-light">Cancelar</a>
+    </form>
+</div>
