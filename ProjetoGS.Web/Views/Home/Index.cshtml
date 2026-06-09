@@ -1,0 +1,124 @@
+@model ProjetoGS.Web.Models.StatsDto
+@{
+    ViewData["Title"] = "Painel";
+    var setores = Model.TecnologiasPorSetor ?? new Dictionary<string, int>();
+    var maxSetor = setores.Values.DefaultIfEmpty(0).Max();
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+    <div>
+        <h2 class="mb-0">Painel de Controle</h2>
+        <p class="text-secondary mb-0">Heranças tecnológicas do espaço beneficiando a Terra</p>
+    </div>
+    @if (User.IsInRole("Administrador"))
+    {
+        <a class="btn btn-info" asp-controller="Tecnologias" asp-action="Create">+ Nova tecnologia</a>
+    }
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-4">
+        <div class="metric-card p-4">
+            <div class="metric-label">Total de tecnologias</div>
+            <div class="metric-value">@Model.TotalTecnologias</div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="metric-card p-4">
+            <div class="metric-label">Missões mapeadas</div>
+            <div class="metric-value">@Model.MissoesMapeadas</div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="metric-card p-4">
+            <div class="metric-label">Setores beneficiados</div>
+            <div class="metric-value">@Model.SetoresBeneficiados</div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-3">
+    <div class="col-lg-5">
+        <div class="card reentry-card p-4 h-100">
+            <h5 class="mb-3">Impacto por setor da Terra</h5>
+            @if (setores.Count == 0)
+            {
+                <p class="text-secondary">Sem dados ainda.</p>
+            }
+            else
+            {
+                @foreach (var item in setores.OrderByDescending(s => s.Value))
+                {
+                    var pct = maxSetor == 0 ? 0 : (int)Math.Round(item.Value * 100.0 / maxSetor);
+                    <div class="mb-3">
+                        <div class="d-flex justify-content-between small">
+                            <span>@item.Key</span><span>@item.Value</span>
+                        </div>
+                        <div class="progress" role="progressbar" style="height: 10px; background:#0b0f1f;">
+                            <div class="progress-bar" style="width:@pct%; background:linear-gradient(90deg,var(--reentry-indigo),var(--reentry-cyan));"></div>
+                        </div>
+                    </div>
+                }
+            }
+        </div>
+    </div>
+    <div class="col-lg-7">
+        <div class="card reentry-card p-4 h-100">
+            <h5 class="mb-3">Distribuição</h5>
+            <canvas id="setorChart" height="140"></canvas>
+        </div>
+    </div>
+</div>
+
+<div class="card reentry-card p-4 mt-3">
+    <h5 class="mb-3">Últimos cadastros</h5>
+    <div class="table-responsive">
+        <table class="table table-hover align-middle">
+            <thead>
+                <tr>
+                    <th>Tecnologia</th><th>Missão</th><th>Setor</th>
+                    <th class="text-center">Ano</th><th class="text-center">TRL</th>
+                </tr>
+            </thead>
+            <tbody>
+            @if (!Model.UltimosCadastros.Any())
+            {
+                <tr><td colspan="5" class="text-secondary text-center">Nenhum cadastro.</td></tr>
+            }
+            @foreach (var t in Model.UltimosCadastros)
+            {
+                <tr>
+                    <td>@t.Nome</td>
+                    <td><span class="text-secondary">@t.MissaoOrigem</span></td>
+                    <td><span class="badge text-bg-secondary">@t.CategoriaNome</span></td>
+                    <td class="text-center">@t.AnoReentrada</td>
+                    <td class="text-center trl-badge">@t.NivelMaturidade</td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script>
+        const labels = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(setores.Keys));
+        const values = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(setores.Values));
+        const ctx = document.getElementById('setorChart');
+        if (ctx && labels.length) {
+            new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        data: values,
+                        backgroundColor: ['#4f5dff','#22d3ee','#a855f7','#f59e0b','#10b981','#ef4444'],
+                        borderColor: '#0b0f1f', borderWidth: 2
+                    }]
+                },
+                options: { plugins: { legend: { labels: { color: '#e7ecff' } } } }
+            });
+        }
+    </script>
+}
