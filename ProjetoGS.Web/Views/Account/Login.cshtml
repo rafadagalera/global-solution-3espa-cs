@@ -1,0 +1,38 @@
+@model ProjetoGS.Web.Models.LoginViewModel
+@{
+    ViewData["Title"] = "Entrar";
+}
+
+<div class="auth-wrapper">
+    <div class="text-center mb-4">
+        <div class="reentry-logo" style="font-size:2.5rem;">◤</div>
+        <h3 class="mb-0">RE<span class="text-info">ENTRY</span></h3>
+        <p class="text-secondary small">Catálogo da Nova Economia Espacial</p>
+    </div>
+
+    <div class="card reentry-card p-4">
+        <form asp-action="Login" asp-route-returnUrl="@ViewBag.ReturnUrl" method="post">
+            <div asp-validation-summary="All" class="text-danger small mb-2"></div>
+            <div class="mb-3">
+                <label asp-for="Email" class="form-label"></label>
+                <input asp-for="Email" class="form-control" autofocus />
+                <span asp-validation-for="Email" class="text-danger small"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Senha" class="form-label"></label>
+                <input asp-for="Senha" class="form-control" />
+                <span asp-validation-for="Senha" class="text-danger small"></span>
+            </div>
+            <button type="submit" class="btn btn-info w-100">Entrar</button>
+        </form>
+        <hr class="text-secondary" />
+        <p class="text-center small mb-0">
+            Não tem conta? <a asp-action="Register" class="link-info">Cadastre-se</a>
+        </p>
+    </div>
+    <p class="text-secondary small text-center mt-3">
+        Demo: <code>admin@reentry.space / Admin@123</code>
+    </p>
+</div>
+
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }
